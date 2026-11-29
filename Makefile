@@ -1,7 +1,9 @@
 # Uses the toolchain in .tools/ when scripts/tools.sh has installed one.
-ifneq ($(wildcard .tools/cargo/bin/cargo),)
-export RUSTUP_HOME := $(CURDIR)/.tools/rustup
-export PATH := $(CURDIR)/.tools/cargo/bin:$(CURDIR)/.tools/bin:$(PATH)
+# A git worktree uses its main clone's .tools/.
+TOOLS := $(firstword $(wildcard $(CURDIR)/.tools $(abspath $(shell git rev-parse --git-common-dir 2>/dev/null)/../.tools)))
+ifneq ($(wildcard $(TOOLS)/cargo/bin/cargo),)
+export RUSTUP_HOME := $(TOOLS)/rustup
+export PATH := $(TOOLS)/cargo/bin:$(TOOLS)/bin:$(PATH)
 endif
 
 CARGO_FLAGS ?= -j2
