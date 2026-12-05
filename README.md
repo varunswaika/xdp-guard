@@ -28,4 +28,4 @@ make kernel-test     # as root: the verifier and BPF_PROG_TEST_RUN
 
 CI runs all of these, and an end-to-end test in a VM. How it works and what is tested where: [docs/how-it-works.md](docs/how-it-works.md).
 
-MIT licence; the netfilter module in `nf/` is GPL-2.0.
+Status: [STATUS.md](STATUS.md). MIT licence; the netfilter module in `nf/` is GPL-2.0.
